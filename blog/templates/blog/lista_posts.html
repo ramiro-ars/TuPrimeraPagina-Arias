@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Posts{% endblock %}
+
+{% block contenido %}
+<h2>Listado de posts</h2>
+
+<ul>
+  {% for p in posts %}
+    <li><strong>{{ p.titulo }}</strong> - {{ p.autor }} - {{ p.categoria }}</li>
+  {% empty %}
+    <li>No hay posts todavía.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
