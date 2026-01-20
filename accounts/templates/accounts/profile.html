@@ -1,0 +1,23 @@
+{% extends "blog/base.html" %}
+
+{% block contenido %}
+<h2>Mi perfil</h2>
+
+<p><strong>Nombre:</strong> {{ user.first_name }}</p>
+<p><strong>Apellido:</strong> {{ user.last_name }}</p>
+<p><strong>Email:</strong> {{ user.email }}</p>
+
+{% if user.profile.avatar %}
+  <img src="{{ user.profile.avatar.url }}" alt="Avatar" style="max-width: 150px;">
+{% else %}
+  <p>No hay avatar cargado.</p>
+{% endif %}
+
+<p><strong>Bio:</strong> {{ user.profile.bio }}</p>
+
+<p>
+  <a href="{% url 'profile_edit' %}">Editar perfil</a> |
+  <a href="{% url 'password_change' %}">Cambiar contraseña</a>
+</p>
+{% endblock %}
+

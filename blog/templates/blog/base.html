@@ -6,14 +6,32 @@
 </head>
 <body>
   <h1>Mi blog</h1>
+
   <nav>
-    <a href="/">Inicio</a> |
-    <a href="/autor/nuevo/">Crear Autor</a> |
-    <a href="/categoria/nueva/">Crear Categoría</a> |
-    <a href="/post/nuevo/">Crear Post</a> |
-    <a href="/posts/">Ver Posts</a> |
-    <a href="/buscar/">Buscar</a>
+    <a href="{% url 'inicio' %}">Inicio</a> |
+
+    {% if user.is_authenticated %}
+      <a href="{% url 'crear_autor' %}">Crear Autor</a> |
+      <a href="{% url 'crear_categoria' %}">Crear Categoria</a> |
+      <a href="{% url 'crear_post' %}">Crear Post</a> |
+    {% endif %}
+
+    <a href="{% url 'lista_posts' %}">Ver Posts</a> |
+    <a href="{% url 'buscar_post' %}">Buscar</a> |
+    <a href="{% url 'about' %}">About</a> |
+
+    {% if user.is_authenticated %}
+      Hola {{ user.username }}
+      <form action="{% url 'logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a> |
+      <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
   </nav>
+
   <hr>
 
   {% block contenido %}{% endblock %}

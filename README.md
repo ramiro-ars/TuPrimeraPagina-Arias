@@ -1,24 +1,75 @@
-# TuPrimeraPagina+Arias
+# Proyecto Django – TuPrimeraPagina-Arias
 
-## Cómo correr el proyecto
-1) Crear y activar entorno virtual (opcional si ya existe)
-2) Instalar dependencias:
-   - pip install django
-3) Levantar servidor:
-   - python manage.py runserver
+Proyecto web desarrollado con Django como **entrega final del curso Python en Coderhouse**.
 
-## Funcionalidades / URLs
-- Inicio: http://127.0.0.1:8000/
-- Crear Autor: http://127.0.0.1:8000/autor/nuevo/
-- Crear Categoría: http://127.0.0.1:8000/categoria/nueva/
-- Crear Post: http://127.0.0.1:8000/post/nuevo/
-- Listar Posts: http://127.0.0.1:8000/posts/
-- Buscar Post (por título): http://127.0.0.1:8000/buscar/
-- Admin: http://127.0.0.1:8000/admin/
+El proyecto implementa un blog con sistema de usuarios, autenticación, perfil con avatar y panel de administración.
 
-## Orden sugerido de prueba
-1) Crear Autor
-2) Crear Categoría
-3) Crear Post
-4) Ver listado de posts
-5) Buscar posts por título
+---
+
+## 🚀 Funcionalidades
+
+### 📝 Blog
+- Crear autores
+- Crear categorías
+- Crear posts
+- Listar posts
+- Buscar posts por título
+- Ver detalle de un post
+- Editar y borrar posts (**requiere login**)
+
+### 👤 Usuarios
+- Registro de usuarios
+- Login y logout
+- Perfil de usuario
+- Edición de perfil
+- Avatar de usuario
+- Cambio de contraseña
+
+### ⚙️ Administración
+- Panel de administración de Django
+- Gestión de usuarios
+- Gestión de posts, autores y categorías
+
+---
+
+## 🛠️ Tecnologías usadas
+- Python 3
+- Django
+- SQLite
+- HTML / Templates de Django
+
+---
+
+## 📦 Instalación y ejecución
+
+### 1. Clonar el repositorio
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd TuPrimeraPagina-Arias
+
+2. Crear y activar entorno virtual
+
+python -m venv venv
+source venv/Scripts/activate   # Windows
+
+3. Instalar dependencias
+
+pip install -r requirements.txt
+
+
+4. Ejecutar migraciones
+python manage.py migrate
+
+5. Crear superusuario
+python manage.py createsuperuser
+
+6. Levantar el servidor
+python manage.py runserver
+
+🌐 Acceso al proyecto
+
+Sitio principal:
+👉 http://127.0.0.1:8000/
+
+Panel de administración:
+👉 http://127.0.0.1:8000/admin/

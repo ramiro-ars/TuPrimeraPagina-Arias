@@ -7,10 +7,20 @@
 
 <ul>
   {% for p in posts %}
-    <li><strong>{{ p.titulo }}</strong> - {{ p.autor }} - {{ p.categoria }}</li>
+    <li>
+      <strong>
+        <a href="{% url 'post_detalle' p.pk %}">{{ p.titulo }}</a>
+      </strong>
+      — {{ p.autor }} — {{ p.categoria }}
+
+      {% if user.is_authenticated %}
+        | <a href="{% url 'post_editar' p.pk %}">Editar</a>
+        | <a href="{% url 'post_borrar' p.pk %}">Borrar</a>
+      {% endif %}
+    </li>
   {% empty %}
     <li>No hay posts todavía.</li>
   {% endfor %}
 </ul>
-{% endblock %}
 
+{% endblock %}

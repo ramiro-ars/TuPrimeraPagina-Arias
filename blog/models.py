@@ -17,11 +17,15 @@ class Categoria(models.Model):
 
 class Post(models.Model):
     titulo = models.CharField(max_length=80)
+    subtitulo = models.CharField(max_length=120, blank=True)
     contenido = models.TextField()
     autor = models.ForeignKey(Autor, on_delete=models.CASCADE)
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
+    imagen = models.ImageField(upload_to='posts/', blank=True, null=True)
+    codigo = models.IntegerField(unique=True, blank=True, null=True)
     fecha = models.DateField(auto_now_add=True)
 
     def __str__(self):
         return self.titulo
+
 

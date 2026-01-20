@@ -7,6 +7,16 @@ urlpatterns = [
     path("categoria/nueva/", views.crear_categoria, name="crear_categoria"),
     path("post/nuevo/", views.crear_post, name="crear_post"),
 
-    path("posts/", views.lista_posts, name="lista_posts"),
+    # Listado y búsqueda (lo vamos a adaptar)
+    path("posts/", views.PostListView.as_view(), name="lista_posts"),
+    path("posts/<int:pk>/", views.PostDetailView.as_view(), name="post_detalle"),
+    path("posts/<int:pk>/editar/", views.PostUpdateView.as_view(), name="post_editar"),
+    path("posts/<int:pk>/borrar/", views.PostDeleteView.as_view(), name="post_borrar"),
+
     path("buscar/", views.buscar_post, name="buscar_post"),
+    path("about/", views.about, name="about"),
 ]
+
+
+
+
