@@ -1,24 +1,25 @@
-{% extends "base.html" %}
+{% extends "blog/base.html" %}
 
-{% block content %}
-  <h2>{{ post.titulo }}</h2>
-  <p><strong>Subtítulo:</strong> {{ post.subtitulo }}</p>
-  <p><strong>Autor:</strong> {{ post.autor }}</p>
-  <p><strong>Categoría:</strong> {{ post.categoria }}</p>
-  <p><strong>Fecha:</strong> {{ post.fecha }}</p>
-  <p><strong>Código:</strong> {{ post.codigo }}</p>
+{% block contenido %}
+  <h2>{{ object.titulo }}</h2>
 
-  {% if post.imagen %}
-    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 300px;">
+  <p><strong>Subtítulo:</strong> {{ object.subtitulo }}</p>
+  <p><strong>Autor:</strong> {{ object.autor }}</p>
+  <p><strong>Categoría:</strong> {{ object.categoria }}</p>
+  <p><strong>Fecha:</strong> {{ object.fecha }}</p>
+  <p><strong>Código:</strong> {{ object.codigo }}</p>
+
+  {% if object.imagen %}
+    <img src="{{ object.imagen.url }}" alt="{{ object.titulo }}" style="max-width: 300px;">
   {% endif %}
 
-  <p>{{ post.contenido }}</p>
+  <p>{{ object.contenido }}</p>
 
   <a href="{% url 'lista_posts' %}">Volver</a>
 
   {% if user.is_authenticated %}
-    | <a href="{% url 'post_editar' post.pk %}">Editar</a>
-    | <a href="{% url 'post_borrar' post.pk %}">Borrar</a>
+    | <a href="{% url 'post_editar' object.pk %}">Editar</a>
+    | <a href="{% url 'post_borrar' object.pk %}">Borrar</a>
   {% endif %}
 {% endblock %}
 
